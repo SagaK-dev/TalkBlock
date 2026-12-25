@@ -17,6 +17,8 @@ jobs:
           cache: maven
       - name: Build against Spigot 1.21.1 API
         run: mvn --batch-mode --no-transfer-progress clean package
+      - name: Verify emote command policy
+        run: java -cp target/classes:target/test-classes hahaha.talkblock.CommandPolicyCheck
       - name: Verify release jar
         run: |
           test -f target/TalkBlock-1.1.0-Spigot-1.21.1.jar

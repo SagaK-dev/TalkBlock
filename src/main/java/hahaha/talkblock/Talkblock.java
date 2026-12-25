@@ -192,8 +192,7 @@ public final class Talkblock extends JavaPlugin implements Listener {
             return;
         }
 
-        String message = event.getMessage().toLowerCase(java.util.Locale.ROOT);
-        if (message.equals("/me") || message.startsWith("/me ")) {
+        if (CommandPolicy.blocksEmote(event.getMessage())) {
             player.sendMessage(PREFIX + ChatColor.RED + "あなたはTalkblockされています。"
                     + ChatColor.RESET + " 理由: " + ChatColor.WHITE + entry.reason());
             event.setCancelled(true);
